@@ -1108,76 +1108,24 @@ routes.post('/save_hero/:img', async (req, res) => {
                         ],
                         subject: ' Security Alert – New Admin Login Detected 🚫',
                         htmlContent: `
-<div style="margin:0;padding:30px 12px;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b;">
+                                <h3 style="color:#16a34a;">
+                                  Account Credentials Updated Successfully
+                                </h3>
 
-  <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+                                <p style="font-size:14px;line-height:1.7;color:#64748b;">
+                                  Your administrator account credentials have been updated successfully.
+                                </p>
 
-    <div style="background:#111827;padding:25px;text-align:center;">
-      <h2 style="margin:0;color:#ffffff;font-size:23px;">
-        Account Security Notification
-      </h2>
-      <p style="margin:8px 0 0;color:#cbd5e1;font-size:14px;">
-        Pradip Dongare Portfolio
-      </p>
-    </div>
+                                <div style="background:#f8fafc;padding:18px;border-radius:10px;">
+                                  <p>Updated Email Address</p>
+                                  <strong>${updated_email}</strong>
 
-    <div style="padding:28px 24px;">
-
-      <p style="font-size:15px;color:#334155;">
-        Hello Admin,
-      </p>
-
-      <h3 style="color:#16a34a;margin-bottom:10px;">
-        Account Credentials Updated Successfully
-      </h3>
-
-      <p style="font-size:14px;line-height:1.7;color:#64748b;">
-        Your portfolio administrator account credentials have been updated.
-        The following changes were made to your account:
-      </p>
-
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin:20px 0;">
-
-        <p style="font-size:14px;color:#64748b;margin:0 0 6px;">
-          Updated Email Address
-        </p>
-
-        <p style="font-size:16px;font-weight:bold;color:#0f172a;margin:0 0 20px;word-break:break-word;">
-          ${updated_email}
-        </p>
-
-        <p style="font-size:14px;color:#64748b;margin:0 0 6px;">
-          Updated Password
-        </p>
-
-        <p style="font-size:16px;font-weight:bold;color:#0f172a;margin:0;word-break:break-word;">
-          ${updated_password}
-        </p>
-
-      </div>
-
-      <p style="font-size:13px;line-height:1.7;color:#64748b;">
-        If you authorized this change, no further action is required.
-        If you did not make this change, please secure your account immediately.
-      </p>
-
-      <p style="font-size:14px;color:#334155;margin-top:25px;">
-        Regards,<br>
-        <strong>Pradip Dongare</strong><br>
-        <span style="font-size:12px;color:#64748b;">Portfolio Security System</span>
-      </p>
-
-    </div>
-
-    <div style="background:#f8fafc;padding:15px;text-align:center;border-top:1px solid #e2e8f0;">
-      <p style="margin:0;font-size:11px;color:#94a3b8;">
-        © ${new Date().getFullYear()} Pradip Dongare Portfolio · Automated Security Notification
-      </p>
-    </div>
-
-  </div>
-</div>
-`
+                                  <p style="margin-top:20px;">
+                                    Password Status
+                                  </p>
+                                  <strong>Password Changed Successfully</strong>
+                                </div>
+                                `
                     })
                 }
             );
