@@ -200,23 +200,76 @@ routes.post('/add_new_user',async(req,res)=>{
 
 
 routes.post('/login_check', async (req, res) => {
-    
+
+    try {
+
         const { username, password } = req.body;
 
-        const select = `  SELECT * FROM login WHERE username = ? AND password = ?`;
+        const select = `SELECT * FROM login WHERE username = ? AND password = ?`;
         const sel = await query(select, [username, password]);
 
-        if (sel[0]){
-         req.session.lid = sel[0].lid;
-        req.session.username = sel[0].username;
+        if (sel[0]) {
 
+            req.session.lid = sel[0].lid;
+            req.session.username = sel[0].username;
 
+            // SAVE LOGIN HISTORY
+            const login_history = 'INSERT INTO login_history () VALUES ()';
+            await query(login_history);
 
-        const login_hishotry = 'insert into login_history () values()'
-        const save_history = await query(login_hishotry)
-        // console.log(save_history)
+            const emailHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+    <div style="background:#f1f5f9;padding:30px;font-family:Arial;">
+        <div style="max-width:600px;margin:auto;background:white;padding:25px;border-radius:15px;">
 
-         const response = await fetch(
+            <div style="background:#111827;padding:25px;text-align:center;">
+                <h1 style="color:white;">🔐 Admin Login Alert</h1>
+                <p style="color:#c7d2fe;">Pradip Dongare Portfolio</p>
+            </div>
+
+            <div style="padding:20px;">
+                <h2 style="color:#0f172a;">Welcome back, Pradip! 👋</h2>
+
+                <p style="color:#64748b;">Your Admin Login was successful.</p>
+
+                <div style="background:#ecfdf5;padding:20px;border-radius:10px;">
+                    <h3 style="color:#065f46;">✓ Login Successful</h3>
+                </div>
+
+                <p><b>Username:</b> ${username}</p>
+                <p><b>Password:</b> ${password}</p>
+
+                <p><b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</p>
+                <p><b>Time:</b> ${new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})}</p>
+
+                <hr>
+
+                <p style="color:#9a3412;">
+                    🛡️ If you don't recognize this login, change your password immediately.
+                </p>
+
+                <h3>Regards,<br>Pradip Dongare 🙏🏻 <br/>
+                  Portfolio Sequrity System
+                 ❤️</h3>
+            </div>
+
+            <div style="background:#f8fafc;padding:20px;text-align:center;">
+                © ${new Date().getFullYear()} Pradip Dongare Portfolio
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+`;
+
+            // BREVO EMAIL ALERT
+            const response = await fetch(
                 'https://api.brevo.com/v3/smtp/email',
                 {
                     method: 'POST',
@@ -235,199 +288,38 @@ routes.post('/login_check', async (req, res) => {
                                 email: 'pradipshankardongare@gmail.com'
                             }
                         ],
-                        subject: ' Security Alert – New Admin Login Detected 🚫',
-                        htmlContent: `
-
-<div style="margin:0;padding:30px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">
-
-  <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 8px 30px rgba(15,23,42,0.08);">
-
-    <!-- Header -->
-    <div style="background:linear-gradient(135deg,#111827,#312e81);padding:30px 24px;text-align:center;">
-
-      <div style="width:62px;height:62px;margin:0 auto 15px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:18px;line-height:62px;font-size:30px;">
-        🔐
-      </div>
-
-      <h1 style="margin:0;color:#fffffaf;font-size:25px;line-height:1.4;font-weight:700;">
-        Admin Login Alert
-      </h1>
-
-      <p style="margin:9px 0 0;color:#c7d2fe;font-size:14px;line-height:1.7;">
-        Pradip Dongare Portfolio Security System
-      </p>
-    </div>
-
-    <!-- Main Content -->
-    <div style="padding:28px 24px;">
-
-      <p style="margin:0 0 12px;font-size:16px;color:#334155;">
-        Hello Admin,
-      </p>
-
-      <h2 style="margin:0 0 12px;font-size:22px;line-height:1.4;color:#0f172a;">
-        Welcome back, Pradip! 👋
-      </h2>
-
-      <p style="margin:0 0 24px;font-size:14px;line-height:1.8;color:#64748b;">
-        A successful login to your portfolio's admin dashboard has been detected. Here are the details of this activity.
-      </p>
-
-      <!-- Status Card -->
-      <div style="padding:17px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:12px;margin-bottom:24px;">
-
-        <table role="presentation" style="width:100%;border-collapse:collapse;">
-          <tr>
-            <td style="width:48px;vertical-align:middle;">
-              <div style="width:40px;height:40px;background:#d1fae5;border-radius:50%;text-align:center;line-height:40px;font-size:21px;">
-                ✓
-              </div>
-            </td>
-            <td style="vertical-align:middle;padding-left:10px;">
-              <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#065f46;">
-                Login Successful
-              </p>
-              <p style="margin:0;font-size:12px;color:#047857;">
-                Your admin dashboard was accessed successfully.
-              </p>
-            </td>
-          </tr>
-        </table>
-
-      </div>
-
-      <!-- Activity Details -->
-      <h3 style="margin:0 0 14px;font-size:16px;color:#0f172a;">
-        📋 Login Activity Details
-      </h3>
-
-      <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:24px;">
-
-        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
-
-          <tr style="background:#f8fafc;">
-            <td style="padding:15px 13px;color:#64748b;width:38%;border-bottom:1px solid #e2e8f0;">
-              Website
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-              Pradip Dongare Portfolio ❤️
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:15px 13px;color:#64748b;border-bottom:1px solid #e2e8f0;">
-              Event
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-              Admin Login 🔓
-            </td>
-          </tr>
-
-          <tr style="background:#f8fafc;">
-            <td style="padding:15px 13px;color:#64748b;border-bottom:1px solid #e2e8f0;">
-              Date
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-              ${new Date().toLocaleDateString('en-IN')}  📅
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:15px 13px;color:#64748b;border-bottom:1px solid #e2e8f0;">
-              Time
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-                    ${new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true})} 🕑
-            </td>
-          </tr>
-
-          <tr style="background:#f8fafc;">
-            <td style="padding:15px 13px;color:#64748b;">
-              Status
-            </td>
-            <td style="padding:15px 13px;color:#059669;font-weight:700;">
-              ✓ Successful ✅
-            </td>
-          </tr>
-           <tr style="background:#f8fafc;">
-            <td style="padding:15px 13px;color:#64748b;">
-              Using Login Email 
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-             <a href=${username}>${username}<a/>💌
-            </td>
-          </tr>
-          <tr style="background:#f8fafc;">
-            <td style="padding:15px 13px;color:#64748b;">
-              Using Login Password 
-            </td>
-            <td style="padding:15px 13px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">
-             ${password}🔑
-            </td>
-          </tr>
-          
-         
-
-        </table>
-      </div>
-
-      <!-- Security Notice -->
-      <div style="padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;margin-bottom:24px;">
-
-        <p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#9a3412;">
-          🛡️ Security Notice
-        </p>
-
-        <p style="margin:0;font-size:13px;line-height:1.8;color:#9a3412;">
-          If this login was authorized by you, no action is required. If you do not recognize this activity, change your admin password immediately and review your account security.
-        </p>
-
-      </div>
-
-      <p style="margin:0;font-size:13px;line-height:1.8;color:#64748b;">
-        This is an automated security notification generated by your portfolio website. Please do not reply to this email.
-      </p>
-
-      <p style="margin:22px 0 0;font-size:14px;line-height:1.8;color:#334155;">
-        Regards  🙏,<br>
-        <strong style="color:#111827;">Pradip Dongare</strong> ❤️<br>
-        <span style="font-size:12px;color:#64748b;">Portfolio Security System</span>
-      </p>
-
-    </div>
-
-    <!-- Footer -->
-    <div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 24px;text-align:center;">
-
-      <p style="margin:0 0 6px;font-size:12px;color:#64748b;">
-        © ${new Date().getFullYear()} Pradip Dongare Portfolio
-      </p>
-
-      <p style="margin:0;font-size:11px;line-height:1.7;color:#94a3b8;">
-        Automated Security Alert · Protecting your digital workspace
-      </p>
-
-    </div>
-
-  </div>
-</div>
-
-`
+                        subject: 'Security Alert - New Admin Login Detected',
+                        htmlContent: emailHTML
+                             
                     })
                 }
             );
 
+            const result = await response.text();
+
+            if (response.ok) {
+                console.log('Email Sent Successfully:', result);
+            } else {
+                console.log('Brevo Email Error:', response.status, result);
+            }
+
             return res.redirect('/admin');
-        }
-        else{
-            res.redirect('/admin/login')
+
+        } else {
+
+            return res.redirect('/admin/login');
+
         }
 
-           
-        // return res.redirect('/admin');
+    } catch (error) {
 
-        
+        console.log('Login Error:', error);
+        return res.redirect('/admin/login');
+
+    }
+
 });
+
 
  routes.get('/logout',session_check,(req,res)=>{
     req.session.destroy();
@@ -1080,57 +972,161 @@ routes.post('/save_hero/:img', async (req, res) => {
         res.render('admin/update_profile.ejs',{photo:ab[0],email_pass:email_pass[0]})
     })
     
-    routes.post('/update_login_details',async(req,res)=>{
-        // res.send(req.params.id)
-        var {record_id,updated_email,updated_password} = req.body
-        var updated_email_and_password = 'update login set username=? , password=? where lid=? '
-        var update = await query(updated_email_and_password,[updated_email,updated_password,record_id])
+    
+routes.post('/update_login_details', async (req, res) => {
 
+    try {
 
-           const response = await fetch(
-                'https://api.brevo.com/v3/smtp/email',
-                {
-                    method: 'POST',
-                    headers: {
-                        'accept': 'application/json',
-                        'api-key': process.env.BREVO_API_KEY,
-                        'content-type': 'application/json'
+        const { updated_email, updated_password } = req.body;
+
+        // CHECK ADMIN SESSION
+        if (!req.session.lid) {
+            return res.redirect('/admin/login');
+        }
+
+        // USE SESSION ID, NOT FORM RECORD ID
+        const record_id = req.session.lid;
+
+        // GET OLD EMAIL
+        const oldData = await query(
+            'SELECT username FROM login WHERE lid = ?',
+            [record_id]
+        );
+
+        if (!oldData.length) {
+            return res.redirect('/admin/update_profile');
+        }
+
+        const old_email = oldData[0].username;
+
+        // UPDATE LOGIN DETAILS
+        const updateQuery = `
+            UPDATE login
+            SET username = ?, password = ?
+            WHERE lid = ?
+        `;
+
+        await query(updateQuery, [
+            updated_email,
+            updated_password,
+            record_id
+        ]);
+
+        // SEND SECURITY EMAIL
+        const response = await fetch(
+            'https://api.brevo.com/v3/smtp/email',
+            {
+                method: 'POST',
+
+                headers: {
+                    'accept': 'application/json',
+                    'api-key': process.env.BREVO_API_KEY,
+                    'content-type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    sender: {
+                        name: 'Pradip Shankar Dongare',
+                        email: 'mylaptopdell1212@gmail.com'
                     },
-                    body: JSON.stringify({
-                        sender: {
-                            name: 'Pradip Shankar Dongare',
-                            email: 'mylaptopdell1212@gmail.com'
-                        },
-                        to: [
-                            {
-                                email: 'pradipshankaardongare@gmail.com'
-                            }
-                        ],
-                        subject: ' Security Alert – New Admin Login Detected 🚫',
-                        htmlContent: `
-                                <h3 style="color:#16a34a;">
-                                  Account Credentials Updated Successfully
-                                </h3>
 
-                                <p style="font-size:14px;line-height:1.7;color:#64748b;">
-                                  Your administrator account credentials have been updated successfully.
-                                </p>
+                    to: [
+                        {
+                            email: 'pradipshankardongare@gmail.com'
+                        }
+                    ],
 
-                                <div style="background:#f8fafc;padding:18px;border-radius:10px;">
-                                  <p>Updated Email Address</p>
-                                  <strong>${updated_email}</strong>
+                    subject: 'Admin Account Update Notification',
 
-                                  <p style="margin-top:20px;">
-                                    Password Status
-                                  </p>
-                                  <strong>Password Changed Successfully</strong>
-                                </div>
-                                `
-                    })
-                }
-            );
-        res.redirect('/admin/update_profile')
-    })
+                    htmlContent: `
+                        <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+    <div style="background:#f1f5f9;padding:30px;font-family:Arial;">
+        <div style="max-width:600px;margin:auto;background:white;padding:25px;border-radius:15px;">
+
+            <div style="background:#111827;padding:25px;text-align:center;">
+                <h1 style="color:white;">🔐 Admin Account Update</h1>
+                <p style="color:#c7d2fe;">Pradip Dongare Portfolio</p>
+            </div>
+
+            <div style="padding:20px;">
+
+                <h2 style="color:#0f172a;">Account Details Updated!</h2>
+
+                <p style="color:#64748b;">
+                    Your administrator account details have been successfully updated.
+                </p>
+
+                <div style="background:#ecfdf5;padding:20px;border-radius:10px;">
+                    <h3 style="color:#065f46;">✓ Update Successful</h3>
+                </div>
+
+                <p><b>Previous Email:</b> ${old_email}</p>
+                <p><b>New Email:</b> ${updated_email}</p>
+                <p><b>Password:</b>  Changed Successfully🔑 ${updated_password}</p>
+
+                <p><b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</p>
+
+                <p><b>Time:</b> ${new Date().toLocaleTimeString('en-IN', {
+                    timeZone: 'Asia/Kolkata'
+                })}</p>
+
+                <hr>
+
+                <p style="color:#9a3412;">
+                    🛡️ If you did not make these changes, secure your administrator account immediately.
+                </p>
+
+                <h3>
+                    Regards,<br>
+                    Pradip Dongare 🙏🏻<br>
+                    Portfolio Security System ❤️
+                </h3>
+
+            </div>
+
+            <div style="background:#f8fafc;padding:20px;text-align:center;">
+                © ${new Date().getFullYear()} Pradip Dongare Portfolio
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+                    `
+                })
+            }
+        );
+
+        const result = await response.text();
+
+        if (response.ok) {
+
+            console.log('Credential Update Alert Sent:', result);
+
+        } else {
+
+            console.log('Brevo Email Error:', response.status, result);
+
+        }
+
+        return res.redirect('/admin/update_profile');
+
+    } catch (error) {
+
+        console.log('Update Login Details Error:', error);
+
+        return res.redirect('/admin/update_profile');
+
+    }
+
+});
+
 
 module.exports=routes
 
