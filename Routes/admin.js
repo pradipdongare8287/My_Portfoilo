@@ -633,7 +633,7 @@ routes.post('/add_post',session_check,async(req,res)=>{
    var img = req.files.image;
    var newname = Date.now()+req.files.image.name.replace(/\.[^/.]+$/, '')
    
-   var result = cloudinary.uploader.upload(
+   var result = await cloudinary.uploader.upload(
     img.tempFilePath,
     {
       folder:'Portfolio',
