@@ -6,6 +6,8 @@ const session = require('express-session');
 const fileupload = require('express-fileupload');
 const path = require('path');
 const fs = require('fs');
+
+
 require('dotenv').config();
 const nodemailer = require('nodemailer');
 const { traceDeprecation } = require('process');
@@ -563,7 +565,7 @@ routes.get('/delete_certificate/:id/:img',async(req,res)=>{
     var id = req.params.id;
 
     var delete_cerficate_img = await cloudinary.uploader.destroy(
-      'Portfolio'+certificate_photo,
+      'Portfolio/'+certificate_photo,
       {
         resource_type: 'image'
       }
@@ -668,7 +670,7 @@ routes.get('/del_post/:id/:img',session_check,async(req,res)=>{
     var delimg = req.params.img;
 
     var del = await cloudinary.uploader.destroy(
-      'Portfolio'+ delimg,
+      'Portfolio/'+ delimg,
       {
         resource_type:'image'
       }
@@ -753,7 +755,7 @@ routes.post('/save_contact/:img',session_check,async(req,res)=>{
         )
 
        var del = await cloudinary.uploader.destroy(
-      'Portfolio'+ old_logo,
+      'Portfolio/'+ old_logo,
       {
         resource_type:'image'
       }
