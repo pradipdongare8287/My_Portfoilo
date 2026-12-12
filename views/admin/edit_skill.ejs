@@ -77,10 +77,11 @@
                         <td style="padding:18px 22px;border-bottom:1px solid #f0f1f6;">
                             <div style="display:flex;align-items:center;gap:12px;min-width:180px;">
                                 <div style="flex:1;height:8px;background:#eceef5;border-radius:20px;overflow:hidden;">
-                                    <div style="height:100%;width:<%=skill[i].percentage%>;background:linear-gradient(90deg,#6d67ff,#9b79ff);border-radius:20px;"></div>
+                                    <div style="height:100%;width:<%=parseFloat(skill[i].percentage) || 0 %>%;background:linear-gradient(90deg,#6d67ff,#9b79ff);border-radius:20px;"></div>
+                                    <!-- <div style="height:100%;width:<%=parseFloat(skill[i].percentage) || 0 %>%;background:linear-gradient(90deg,#6d67ff,#9b79ff);border-radius:20px;"></div> -->
                                 </div>
                                 <span style="font-size:13px;font-weight:800;color:#6259e8;white-space:nowrap;">
-                                    <%=skill[i].percentage%>
+                                    <%=skill[i].percentage%>%
                                 </span>
                             </div>
                         </td>
