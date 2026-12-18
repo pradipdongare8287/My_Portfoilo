@@ -6,12 +6,12 @@ const session = require('express-session');
 const fileupload = require('express-fileupload');
 const path = require('path');
 const fs = require('fs');
-
+const bcrypt = require('bcrypt')
 
 require('dotenv').config();
 const nodemailer = require('nodemailer');
 const { traceDeprecation } = require('process');
-// const cloudnary = require('cloudinary')
+
 
 const cloudinary = require('../src/cloudnary.js');
 const { error } = require('console');
@@ -28,10 +28,10 @@ routes.use(session({
 routes.use(express.static('public'))
 
 var database = mysql.createPool({
-    host:'bnbnpjlwouew0p07mjrd-mysql.services.clever-cloud.com',
-    user:'uv2js8mxroohueg0',
-    password:'19tYHEBa0uTxgTQWVy3i',
-    database:'bnbnpjlwouew0p07mjrd',
+    host:'localhost',
+    user:'root',
+    password:'root',
+    database:'portfolio',
     timezone: '+05:30',
     waitForConnections: true,
     connectionLimit: 6,
@@ -201,16 +201,17 @@ routes.post('/add_new_user',async(req,res)=>{
 })
 
 
+
 routes.post('/login_check', async (req, res) => {
 
     try {
 
         const { username, password } = req.body;
 
-        const select = `SELECT * FROM login WHERE username = ? AND password = ?`;
-        const sel = await query(select, [username, password]);
+        const select = `SELECT * FROM login WHERE username = ?`;
+        const sel = await query(select, [username]);
 
-        if (sel[0]) {
+        if (sel[0] && await bcrypt.compare(password, sel[0].password)) {
 
             req.session.lid = sel[0].lid;
             req.session.username = sel[0].username;
@@ -1008,9 +1009,11 @@ routes.post('/update_login_details', async (req, res) => {
             WHERE lid = ?
         `;
 
+        let hashpassword = await bcrypt.hash(updated_password,10)
+
         await query(updateQuery, [
             updated_email,
-            updated_password,
+            hashpassword,
             record_id
         ]);
 
