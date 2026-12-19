@@ -6,12 +6,12 @@ const { route } = require('./admin');
 
 
  var database = mysql.createPool({
-    host:'localhost',
-    user:'root',
-    password:'root',
-    database:'portfolio',
+    host:'bnbnpjlwouew0p07mjrd-mysql.services.clever-cloud.com',
+    user:'uv2js8mxroohueg0',
+    password:'19tYHEBa0uTxgTQWVy3i',
+    database:'bnbnpjlwouew0p07mjrd',
     waitForConnections: true,
-    connectionLimit: 5,
+    connectionLimit: 2,
     queueLimit: 0 ,
     port:3306
 

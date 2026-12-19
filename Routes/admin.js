@@ -28,13 +28,13 @@ routes.use(session({
 routes.use(express.static('public'))
 
 var database = mysql.createPool({
-    host:'localhost',
-    user:'root',
-    password:'root',
-    database:'portfolio',
+    host:'bnbnpjlwouew0p07mjrd-mysql.services.clever-cloud.com',
+    user:'uv2js8mxroohueg0',
+    password:'19tYHEBa0uTxgTQWVy3i',
+    database:'bnbnpjlwouew0p07mjrd',
     timezone: '+05:30',
     waitForConnections: true,
-    connectionLimit: 6,
+    connectionLimit: 2,
     queueLimit: 0,
     port:3306
   })
@@ -208,10 +208,10 @@ routes.post('/login_check', async (req, res) => {
 
         const { username, password } = req.body;
 
-        const select = `SELECT * FROM login WHERE username = ?`;
+        const select = `SELECT * FROM login WHERE username = ? `;
         const sel = await query(select, [username]);
 
-        if (sel[0] && await bcrypt.compare(password, sel[0].password)) {
+        if (sel[0] && await bcrypt.compare(password , sel[0].password) ) {
 
             req.session.lid = sel[0].lid;
             req.session.username = sel[0].username;
