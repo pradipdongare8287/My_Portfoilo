@@ -434,3 +434,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('✅ Portfolio Admin Loaded Successfully');
 });
+
+
+document.getElementById('Year').textContent = new Date().getFullYear()
