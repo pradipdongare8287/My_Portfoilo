@@ -503,11 +503,19 @@ ul {
 
 .about-image {
     position: relative;
+   
 }
 
 .about-image img {
-    border-radius: var(--radius);
+    border-radius:50%;
     box-shadow: 0 20px 40px var(--shadow-color);
+    box-shadow:0px 0px 10px 5px black;
+
+}
+
+.about-image:hover{
+    box-shadow:0px 0px 10px 5px #6d63fb;
+    border-radius:50%;
 }
 
 .about-experience-badge {
@@ -1461,4 +1469,34 @@ ul {
         height: 220px;
     }
 
+}
+
+.portfolio-arrow {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #007bff;
+    margin-top: 12px;
+    letter-spacing: 5px;
+    animation: arrowBlink 0.8s infinite ease-in-out;
+}
+
+@keyframes arrowBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: translateY(5px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .portfolio-arrow {
+        font-size: 24px;
+        margin-top: 10px;
+    }
 }

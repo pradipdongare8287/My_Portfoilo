@@ -47,10 +47,18 @@ routes.use(async (req, res,next) => {
                                             var img = 'select * from hero where sr_No = 1'
                                             var image_get = await query(img)
 
+                                            var solcial_query = 'select * from social where sid = 1'
+                                            var social = await query(solcial_query)
+
                                             try{
                                                 res.locals.headerData = {
                                                 browser_tab_img:image_get[0].Photo
                                             };
+
+                                            res.locals.footerData = {
+                                                    links: social[0],
+                                                    // copyright: "2026 Pradip Dongare"
+                                                };
                                             next()
                                             // console.log(res.locals.headerData)
                                             }
@@ -62,12 +70,37 @@ routes.use(async (req, res,next) => {
                                         });
 //  ========================================================================================================
 
+// ========================================== Footer Data ===================================================
+// routes.use(async (req, res,next) => {
+
+//                                             var solcial_query = 'select * from social where sid = 1'
+//                                             var social = await query(solcial_query)
+
+//                                             try{
+//                                                 res.locals.headerData = {
+//                                                 browser_tab_img:image_get[0].Photo
+//                                             };
+//                                             next()
+//                                             // console.log(res.locals.headerData)
+//                                             }
+//                                             catch(erro){
+//                                                 console.log(erro)
+//                                                 next(erro)
+//                                             }
+                                           
+//                                         });
+
+
+// =========================================================================================================
+
 routes.get('/',async(req,res)=>{
     var select = `select * from hero`
     await query('INSERT INTO website_visits () VALUES ()');
 
+    let select_social_query = 'select * from social'
+    let social_media = await query(select_social_query)
     var hero = await query(select);
-    res.render('website/home.ejs',{hero:hero[0]})
+    res.render('website/home.ejs',{hero:hero[0],social_media:social_media[0]})
 })
 routes.get('/about',async(req,res)=>{
     var select = `select * from about`

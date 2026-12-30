@@ -530,3 +530,5 @@ setTimeout(animateSkillBars, 1000);
         animateSkillBars();
     });
 });
+
+document.getElementById('Year').textContent = new Date().getFullYear()
